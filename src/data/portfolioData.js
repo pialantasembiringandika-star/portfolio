@@ -79,7 +79,38 @@ export const projectFilters = [
 //   video: 'assets/videos/nama-unik.mp4',
 //   poster: 'assets/thumbnails/nama-unik.jpg',
 // },
-export const projects = []
+export const projects = [
+  {
+    id: 'efek-kuleshov',
+    title: 'Efek Kuleshov',
+    categories: ['FrameLab — Film Education', 'Social Media Content'],
+    description:
+      'Video vertikal FrameLab yang menjelaskan bagaimana urutan gambar mengubah makna ekspresi yang sama, lewat animasi 3D voxel.',
+    tools: ['3D Voxel Animation', 'Motion Graphics', 'Sound Design'],
+    video: 'assets/videos/efek-kuleshov.mp4',
+    poster: 'assets/thumbnails/efek-kuleshov.jpg',
+  },
+  {
+    id: 'karakter-lewat-tindakan',
+    title: 'Mengenal Karakter Lewat Tindakan',
+    categories: ['FrameLab — Film Education', 'Social Media Content'],
+    description:
+      'Cerita pendek tanpa dialog tokoh: Raka menolong anak anjing di tengah hujan, contoh karakter yang dikenali lewat pilihannya.',
+    tools: ['3D Voxel Animation', 'Visual Storytelling', 'Sound Design'],
+    video: 'assets/videos/karakter-lewat-tindakan.mp4',
+    poster: 'assets/thumbnails/karakter-lewat-tindakan.jpg',
+  },
+  {
+    id: '7-teknik-sinematografi',
+    title: '7 Teknik Sinematografi (Cuplikan)',
+    categories: ['FrameLab — Film Education', 'Video Editing'],
+    description:
+      'Cuplikan video panjang FrameLab tentang teknik sinematografi yang memengaruhi perasaan penonton, dengan contoh visual 3D voxel.',
+    tools: ['3D Voxel Animation', 'Motion Graphics', 'Video Editing'],
+    video: 'assets/videos/7-teknik-sinematografi.mp4',
+    poster: 'assets/thumbnails/7-teknik-sinematografi.jpg',
+  },
+]
 
 export const experiences = [
   {
