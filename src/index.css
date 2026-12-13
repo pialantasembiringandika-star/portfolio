@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+
+/* Palet dan font situs. Ubah di sini untuk mengganti tampilan global. */
+@theme {
+  --color-ink: #0b0a12;
+  --color-surface: #15121f;
+  --color-lavender: #9b7bff;
+  --color-amber: #f4cf58;
+  --color-paper: #f5f1ff;
+  --color-muted: #a19bb5;
+  --color-line: #2a2539;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+    background: var(--color-ink);
+  }
+  body {
+    @apply bg-ink font-sans text-paper antialiased;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  h1, h2, h3 {
+    @apply font-display text-balance;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-lavender);
+    color: var(--color-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility shell {
+  @apply mx-auto w-full max-w-[82rem] px-5 sm:px-8 lg:px-12;
+}
+
+@utility section-title {
+  @apply text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1] font-bold tracking-[-0.035em];
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 font-semibold whitespace-nowrap transition-colors duration-200;
+}
+
+@utility btn-primary {
+  @apply btn bg-lavender text-ink hover:bg-paper;
+}
+
+@utility btn-outline {
+  @apply btn border border-line text-paper hover:border-lavender hover:text-lavender;
+}
+
+/* Galeri asimetris: tinggi baris mengikuti lebar galeri (cqw) */
+.masonry-wrap {
+  container-type: inline-size;
+}
+@media (min-width: 48rem) {
+  .masonry {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 4.2cqw;
+    column-gap: 1.5rem;
+  }
+  .masonry > .tile-wide {
+    grid-row: span 11;
+  }
+  .masonry > .tile-tall {
+    grid-row: span 17;
+  }
+}

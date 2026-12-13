@@ -1,0 +1,39 @@
+# Portofolio Andika Pialanta Sembiring
+
+React, Vite, Tailwind CSS, Lucide, dan Framer Motion.
+Situs: https://pialantasembiringandika-star.github.io/portfolio/
+
+## Menjalankan di komputer
+
+```
+npm install
+npm run dev
+```
+
+## Mengubah isi
+
+| Yang diubah | File |
+| --- | --- |
+| Semua teks, proyek, foto, skill, kontak, tautan sosial | `src/data/portfolioData.js` |
+| Warna dan font | `src/index.css` (bagian `@theme`) |
+| Foto profil | `public/assets/profile/profil_andika.jpg` |
+| Foto kolaborasi | `public/assets/collaborations/` |
+| Video dan thumbnail | `public/assets/videos/` dan `public/assets/thumbnails/` |
+| CV | `scripts/buat_cv.py`, lalu jalankan ulang |
+
+## Menambah video
+
+1. Jalankan `python scripts/kompres_video.py "D:/video asli.mp4" nama-proyek` (perlu ffmpeg).
+2. Tambahkan proyek di `projects` pada `src/data/portfolioData.js`. Contohnya ada di file tersebut.
+
+Skrip foto dan CV memerlukan `pip install pillow reportlab`.
+
+## Menerbitkan perubahan
+
+```
+git add .
+git commit -m "Perbarui konten"
+git push
+```
+
+GitHub Actions membangun dan menerbitkan situs otomatis, biasanya dalam beberapa menit.

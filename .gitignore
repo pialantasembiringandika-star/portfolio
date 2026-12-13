@@ -1,0 +1,5 @@
+node_modules
+dist
+# Foto asli beresolusi penuh tetap di komputer; versi web ada di public/assets
+Foto_Portofolio
+*.log

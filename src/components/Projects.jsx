@@ -1,0 +1,94 @@
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { projectFilters, projects } from '../data/portfolioData.js'
+import { asset } from '../lib/asset.js'
+import Modal from './Modal.jsx'
+import ProjectCard, { ToolBadges } from './ProjectCard.jsx'
+import Reveal from './Reveal.jsx'
+
+const ALL = projectFilters[0]
+
+export default function Projects() {
+  const [filter, setFilter] = useState(ALL)
+  const [cinema, setCinema] = useState(null) // { project, time }
+
+  const visible = filter === ALL ? projects : projects.filter((p) => p.categories.includes(filter))
+
+  return (
+    <section id="projects" className="shell py-24 lg:py-36">
+      <Reveal>
+        <h2 className="section-title">Selected Projects</h2>
+      </Reveal>
+
+      <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter kategori proyek">
+        {projectFilters.map((name) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={filter === name}
+            onClick={() => setFilter(name)}
+            className={`min-h-11 rounded-full border px-5 text-[0.95rem] font-medium transition-colors ${
+              filter === name
+                ? 'border-lavender bg-lavender text-ink'
+                : 'border-line text-muted hover:border-lavender hover:text-paper'
+            }`}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {visible.map((project) => (
+            <motion.div
+              key={project.id}
+              layout="position"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="min-w-0"
+            >
+              <ProjectCard project={project} onOpen={(p, time) => setCinema({ project: p, time })} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
+
+      {visible.length === 0 && (
+        <p className="rounded-2xl border border-dashed border-line px-6 py-16 text-center text-muted">
+          Karya untuk kategori {filter} sedang disiapkan.
+        </p>
+      )}
+
+      {cinema && (
+        <Modal label={cinema.project.title} onClose={() => setCinema(null)}>
+          <div className="w-full max-w-6xl">
+            <video
+              controls
+              autoPlay
+              playsInline
+              poster={asset(cinema.project.poster)}
+              src={asset(cinema.project.video)}
+              onLoadedMetadata={(e) => {
+                e.currentTarget.currentTime = cinema.time
+              }}
+              className="mx-auto max-h-[70dvh] w-full bg-black object-contain"
+            />
+            <div className="mt-6 grid gap-5 md:grid-cols-[1.6fr_1fr] md:gap-12">
+              <div>
+                <p className="text-sm font-semibold text-amber">{cinema.project.categories.join(', ')}</p>
+                <h3 className="mt-1 text-3xl font-bold tracking-tight">{cinema.project.title}</h3>
+                <p className="mt-3 max-w-[65ch] leading-relaxed text-muted">{cinema.project.description}</p>
+              </div>
+              <div className="md:pt-7">
+                <ToolBadges tools={cinema.project.tools} />
+              </div>
+            </div>
+          </div>
+        </Modal>
+      )}
+    </section>
+  )
+}
