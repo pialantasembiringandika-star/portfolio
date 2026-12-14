@@ -45,3 +45,7 @@ Di https://vercel.com/new pilih **Import** repo `portfolio`, biarkan semua penga
 ## Video Google Drive
 
 Koleksi di `projects` yang punya kolom `drive` diputar lewat embed Google Drive, format `["judul", "ID berkas"]`. Berkasnya harus tetap dibagikan sebagai **Siapa saja yang memiliki link**. Untuk menyembunyikan video, hapus barisnya.
+
+## Suara portal
+
+Bunyi portal dibuat dengan Web Audio API (`src/utils/portalAudio.js`). Untuk memakai suara sendiri, taruh file di `public/assets/portal-sfx.mp3` lalu build ulang.

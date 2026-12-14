@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { navigation, profile } from '../data/portfolioData.js'
+import SoundToggle from './SoundToggle.jsx'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -20,7 +21,7 @@ export default function Navbar() {
           {profile.shortName}
         </a>
 
-        <ul className="hidden items-center gap-8 text-[0.95rem] text-muted lg:flex">
+        <ul className="mr-4 ml-auto hidden items-center gap-8 text-[0.95rem] text-muted lg:flex">
           {navigation.map((item) => (
             <li key={item.href}>
               <a href={item.href} className="transition-colors hover:text-paper">
@@ -30,9 +31,11 @@ export default function Navbar() {
           ))}
         </ul>
 
+        <div className="-mr-3 flex items-center">
+        <SoundToggle />
         <button
           type="button"
-          className="-mr-3 grid size-12 place-items-center lg:hidden"
+          className="grid size-12 place-items-center lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Tutup menu' : 'Buka menu'}
@@ -40,6 +43,7 @@ export default function Navbar() {
         >
           {open ? <X /> : <Menu />}
         </button>
+        </div>
       </nav>
 
       {open && (
