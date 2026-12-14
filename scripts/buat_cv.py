@@ -35,7 +35,7 @@ def entry(role, where, rows):
 story = [
     Paragraph("ANDIKA PIALANTA SEMBIRING", name),
     Paragraph("Video Editor | Videographer | Content Creator", title),
-    Paragraph('Email: <a href="mailto:sembiringandikapialanta@gmail.com">sembiringandikapialanta@gmail.com</a> | '
+    Paragraph('Email: <a href="mailto:pialantasembiringandika@gmail.com">pialantasembiringandika@gmail.com</a> | '
               'WhatsApp: <a href="https://wa.me/6283821873087">083821873087</a><br/>'
               'Portofolio: <a href="https://pialantasembiringandika-star.github.io/portfolio/">'
               'pialantasembiringandika-star.github.io/portfolio</a>', body),

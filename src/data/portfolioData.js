@@ -864,7 +864,7 @@ export const skills = [
 export const contact = {
   headline: 'Punya ide? Mari jadikan cerita visual.',
   text: 'Terbuka untuk kerja sama video editing, videografi, teaser, dan konten media sosial. Ceritakan kebutuhan Anda lewat email atau WhatsApp.',
-  email: 'sembiringandikapialanta@gmail.com',
+  email: 'pialantasembiringandika@gmail.com',
   whatsapp: '083821873087',
   whatsappUrl: 'https://wa.me/6283821873087',
   // Isi url agar tautan aktif, misalnya 'https://www.youtube.com/@nama-kanal'
