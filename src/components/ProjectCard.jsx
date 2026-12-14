@@ -1,5 +1,7 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Maximize2 } from 'lucide-react'
+import { announcePlay } from '../lib/playback.js'
+import DrivePlayer from './DrivePlayer.jsx'
 import VideoPlayer from './VideoPlayer.jsx'
 
 export function ToolBadges({ tools }) {
@@ -17,14 +19,21 @@ export function ToolBadges({ tools }) {
 export default function ProjectCard({ project, onOpen }) {
   const video = useRef(null)
 
+  const [index, setIndex] = useState(0)
+
   const openCinema = () => {
-    video.current.pause()
-    onOpen(project, video.current.currentTime)
+    announcePlay() // hentikan iframe Drive yang sedang berjalan
+    video.current?.pause()
+    onOpen(project, video.current?.currentTime ?? 0, index)
   }
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-surface">
-      <VideoPlayer ref={video} project={project} className="aspect-video" />
+      {project.drive ? (
+        <DrivePlayer project={project} index={index} onIndex={setIndex} />
+      ) : (
+        <VideoPlayer ref={video} project={project} className="aspect-video" />
+      )}
 
       <div className="flex flex-1 flex-col p-5 sm:p-7">
         <p className="text-sm font-semibold text-amber">{project.categories.join(', ')}</p>

@@ -1,6 +1,7 @@
 import { useImperativeHandle, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { asset } from '../lib/asset.js'
+import { announcePlay } from '../lib/playback.js'
 
 // Video dengan overlay Play/Pause, watermark, dan tanpa menu unduh.
 // Ini hanya penghalang ringan: file MP4 tetap publik bagi yang tahu alamatnya.
@@ -27,6 +28,7 @@ export default function VideoPlayer({ ref, project, className, ...props }) {
         onPlay={() => {
           // Hanya satu video yang boleh berbunyi pada satu waktu
           document.querySelectorAll('video').forEach((v) => v !== video.current && v.pause())
+          announcePlay()
           setPlaying(true)
         }}
         onPause={() => setPlaying(false)}

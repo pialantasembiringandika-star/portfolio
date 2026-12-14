@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { projectFilters, projects } from '../data/portfolioData.js'
+import DrivePlayer from './DrivePlayer.jsx'
 import Modal from './Modal.jsx'
 import ProjectCard, { ToolBadges } from './ProjectCard.jsx'
 import Reveal from './Reveal.jsx'
@@ -10,7 +11,7 @@ const ALL = projectFilters[0]
 
 export default function Projects() {
   const [filter, setFilter] = useState(ALL)
-  const [cinema, setCinema] = useState(null) // { project, time }
+  const [cinema, setCinema] = useState(null) // { project, time, index }
 
   const visible = filter === ALL ? projects : projects.filter((p) => p.categories.includes(filter))
 
@@ -50,7 +51,7 @@ export default function Projects() {
               transition={{ duration: 0.3 }}
               className="min-w-0"
             >
-              <ProjectCard project={project} onOpen={(p, time) => setCinema({ project: p, time })} />
+              <ProjectCard project={project} onOpen={(p, time, index) => setCinema({ project: p, time, index })} />
             </motion.div>
           ))}
         </AnimatePresence>
@@ -65,14 +66,23 @@ export default function Projects() {
       {cinema && (
         <Modal label={cinema.project.title} onClose={() => setCinema(null)}>
           <div className="w-full max-w-6xl">
-            <VideoPlayer
-              project={cinema.project}
-              autoPlay
-              onLoadedMetadata={(e) => {
-                e.currentTarget.currentTime = cinema.time
-              }}
-              className="max-h-[70dvh]"
-            />
+            {cinema.project.drive ? (
+              <DrivePlayer
+                project={cinema.project}
+                index={cinema.index}
+                onIndex={(index) => setCinema({ ...cinema, index })}
+                autoPlay
+              />
+            ) : (
+              <VideoPlayer
+                project={cinema.project}
+                autoPlay
+                onLoadedMetadata={(e) => {
+                  e.currentTarget.currentTime = cinema.time
+                }}
+                className="max-h-[70dvh]"
+              />
+            )}
             <div className="mt-6 grid gap-5 md:grid-cols-[1.6fr_1fr] md:gap-12">
               <div>
                 <p className="text-sm font-semibold text-amber">{cinema.project.categories.join(', ')}</p>

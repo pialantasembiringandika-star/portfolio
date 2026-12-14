@@ -41,3 +41,7 @@ GitHub Actions membangun dan menerbitkan situs otomatis, biasanya dalam beberapa
 ## Deploy ke Vercel (cadangan)
 
 Di https://vercel.com/new pilih **Import** repo `portfolio`, biarkan semua pengaturan bawaan (Vite terdeteksi otomatis), lalu **Deploy**. `vite.config.js` otomatis memakai base `/` di Vercel. Kalau Vercel menjadi alamat utama, ganti `og:url` dan `og:image` di `index.html`.
+
+## Video Google Drive
+
+Koleksi di `projects` yang punya kolom `drive` diputar lewat embed Google Drive, format `["judul", "ID berkas"]`. Berkasnya harus tetap dibagikan sebagai **Siapa saja yang memiliki link**. Untuk menyembunyikan video, hapus barisnya.
