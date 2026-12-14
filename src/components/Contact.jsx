@@ -40,7 +40,7 @@ export default function Contact() {
           </a>
         </div>
 
-        <ul className="mt-16 grid border-t border-line sm:grid-cols-3 sm:gap-10">
+        <ul className="mt-16 grid border-t border-line sm:grid-cols-2 sm:gap-10">
           {contact.socials.map(({ name, url, icon: Icon }) => (
             <li key={name} className="border-b border-line sm:border-0">
               {url ? (

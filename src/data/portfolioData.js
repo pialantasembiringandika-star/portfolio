@@ -1,4 +1,4 @@
-import { AfterEffects, Audition, CapCut, DaVinciResolve, Photoshop, PremierePro } from '../components/AppIcons.jsx'
+import { AfterEffects, Audition, CapCut, DaVinciResolve, Photoshop, PremierePro, TikTok, YouTube } from '../components/AppIcons.jsx'
 // ============================================================
 // PUSAT SELURUH KONTEN WEBSITE. Edit teks, foto, dan video di sini.
 // Path aset dihitung dari folder public/, tanpa garis miring di depan.
@@ -6,12 +6,9 @@ import { AfterEffects, Audition, CapCut, DaVinciResolve, Photoshop, PremierePro 
 import {
   Aperture,
   Box,
-  Camera,
   Clapperboard,
   Film,
   Layers,
-  Music2,
-  Play,
   Smartphone,
   Video,
 } from 'lucide-react'
@@ -876,8 +873,7 @@ export const contact = {
   whatsappUrl: 'https://wa.me/6283821873087',
   // Isi url agar tautan aktif, misalnya 'https://www.youtube.com/@nama-kanal'
   socials: [
-    { name: 'YouTube (FrameLab)', url: '', icon: Play },
-    { name: 'Instagram', url: '', icon: Camera },
-    { name: 'TikTok', url: '', icon: Music2 },
+    { name: 'YouTube (FrameLab)', url: 'https://www.youtube.com/@FrameLabMedia_16', icon: YouTube },
+    { name: 'TikTok', url: 'https://www.tiktok.com/@framelabmedia_16', icon: TikTok },
   ],
 }
