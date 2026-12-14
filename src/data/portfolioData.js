@@ -702,29 +702,111 @@ export const projects = [
   },
 ]
 
+// Dokumentasi tiap pengalaman diisi di array media. Bentuk yang didukung:
+//   { type: 'image', src: 'assets/...jpg', caption: '...' }
+//   { type: 'video', title: '...', video: 'assets/videos/...mp4', poster: 'assets/thumbnails/...jpg' }
+//   { type: 'drive', videos: [['Judul', 'ID berkas Google Drive']] }
 export const experiences = [
   {
-    role: 'TikTok Live Operator, Videographer & Video Editor',
-    context: 'Kolaborasi dengan kreator TikTok noviiitann',
+    org: 'Graha Mualaf (Dondy Tan)',
+    role: 'Video Editor & Camera Operator',
+    period: 'Januari 2024 – Juli 2024',
+    featured: true,
     tasks: [
-      'Mengoperasikan TikTok Live.',
-      'Mengambil footage video.',
-      'Editing konten.',
-      'Membuat teaser.',
-      'Menyiapkan materi visual untuk media sosial.',
+      'Mengedit lebih dari 20 video dokumentasi dan konten edukatif.',
+      'Melakukan pengambilan gambar untuk kebutuhan produksi video.',
+      'Menyusun alur cerita, ritme editing, serta tampilan visual sesuai kebutuhan konten.',
+      'Menyesuaikan warna, musik, dan audio untuk menjaga konsistensi hasil produksi.',
+    ],
+    media: [
+      {
+        type: 'image',
+        src: 'assets/collaborations/dondy-tan-deryansha.jpg',
+        caption: 'Dokumentasi pertemuan bersama Koh Dondy Tan dan Deryansha di studio Kasisolusi.',
+      },
     ],
   },
   {
-    role: 'Founder & Video Creator — FrameLab',
-    context: '',
+    org: 'Noviiitann — TikTok Content Creator',
+    role: 'Video Editor & Videographer',
+    period: 'Mei 2026 – November 2026',
     tasks: [
-      'Mengembangkan identitas visual.',
-      'Mengembangkan konsep dan naskah.',
-      'Storyboard dan visual direction.',
-      'Produksi animasi 3D voxel.',
-      'Video editing dan post-production.',
-      'Memproduksi konten pendek dan panjang.',
+      'Mengedit video teaser dan materi promosi untuk kebutuhan konten media sosial.',
+      'Melakukan pengambilan gambar untuk kebutuhan konten digital dan dokumentasi.',
+      'Mengoperasikan live streaming TikTok serta memastikan kesiapan teknis selama sesi siaran.',
+      'Menyesuaikan hasil produksi dengan konsep, karakter konten, dan kebutuhan kreator.',
     ],
+    media: [],
+  },
+  {
+    org: 'Vocasia',
+    role: 'Video Editor — Internship',
+    period: 'Februari 2023 – Juli 2023',
+    tasks: [
+      'Mengedit materi video untuk kebutuhan kursus online dan konten edukatif.',
+      'Membuat bumper serta animasi 2D untuk pengenalan platform dan promosi digital.',
+    ],
+    media: [],
+  },
+]
+
+export const productions = [
+  {
+    org: 'Dokumenter “Risking it to Alive”',
+    role: 'Sutradara',
+    period: 'November 2022',
+    tasks: [
+      'Memimpin riset dan penyusunan treatment film bertema perjuangan hidup.',
+      'Mengarahkan tim produksi dalam proses pengambilan gambar.',
+    ],
+    media: [{ type: 'drive', videos: [['Risking it to alive (tambang pasir ilegal team 6)', '19SZFTWO5RHumOCapMXbS3okIKJdyAplg']] }],
+  },
+  {
+    org: 'Dokumenter “Larangan Sungai Sariak”',
+    role: 'Editor',
+    period: 'Mei 2022',
+    tasks: [
+      'Menyusun struktur cerita dan melakukan editing offline–online.',
+      'Menangani color grading dan audio mixing.',
+    ],
+    media: [{ type: 'drive', videos: [['Larangan Sungai Sariak Kelompok 7, Sound_1_2', '1xv4onVwGlzsKfJh1-lb1uKP4_-aZ1AYE']] }],
+  },
+  {
+    org: '“Restore Music”',
+    role: 'Video Tape Recorder (VTR)',
+    period: 'Mei 2022',
+    tasks: [
+      'Menangani grafis siaran seperti opening, lower third, credit title, dan iklan.',
+      'Mendukung kelancaran siaran serta konsistensi identitas visual program.',
+    ],
+    media: [],
+  },
+  {
+    org: 'Minang Screening',
+    role: 'Divisi Publikasi',
+    period: 'Maret 2022',
+    tasks: [
+      'Mendesain animasi videotron dan materi promosi acara.',
+      'Membantu koordinasi jadwal pemain untuk mendukung kelancaran produksi.',
+    ],
+    media: [{ type: 'drive', videos: [['h 1', '10Vzi0l-zjV4d1YTM9yXEHON6aakThQxJ'], ['h 2', '1ItPMWenxyaD2zl7nNSiDYICE65uQTcMQ'], ['logo bulat', '11BBlp5IAQv_7ecbd7uEI9-9g-ejPmbgW'], ['logo segilima', '1jbBRu5i5ItjgoQX3rEP7SHMQ-7KevLFS']] }],
+  },
+]
+
+export const independentProjects = [
+  {
+    org: 'FrameLab',
+    role: 'Founder & Video Creator',
+    tasks: [
+      'Mengembangkan identitas visual channel edukasi perfilman.',
+      'Mengembangkan ide, riset, dan naskah konten.',
+      'Menyusun storyline dan visual direction.',
+      'Mengembangkan animasi 3D bergaya voxel dengan AI-assisted workflow.',
+      'Melakukan editing, sound design, dan post-production.',
+      'Memproduksi YouTube Shorts dan video edukasi berdurasi panjang.',
+    ],
+    // otomatis memakai semua video FrameLab lokal di daftar projects
+    media: projects.filter((p) => p.video).map((p) => ({ type: 'video', ...p })),
   },
 ]
 
