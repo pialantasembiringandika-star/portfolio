@@ -28,7 +28,7 @@ export default function ProjectCard({ project, onOpen }) {
   }
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-surface">
+    <article className="group/card flex h-full flex-col overflow-hidden rounded-2xl border border-transparent bg-surface transition-[translate,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-lavender/50 hover:shadow-[0_18px_50px_-20px_rgb(155_123_255/.6)]">
       {project.drive ? (
         <DrivePlayer project={project} index={index} onIndex={setIndex} />
       ) : (

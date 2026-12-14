@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { GraduationCap, Images } from 'lucide-react'
 import { education, experiences, independentProjects, productions } from '../data/portfolioData.js'
 import { asset } from '../lib/asset.js'
+import { rise, stagger, viewport } from '../lib/motion.js'
 import { announcePlay } from '../lib/playback.js'
 import DrivePlayer from './DrivePlayer.jsx'
 import Modal from './Modal.jsx'
@@ -72,14 +74,20 @@ export default function Experience() {
                     <Images size={16} /> Dokumentasi
                   </button>
                 </div>
-                <ul className="space-y-3 leading-relaxed text-muted">
+                <motion.ul
+                  variants={stagger}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={viewport}
+                  className="space-y-3 leading-relaxed text-muted"
+                >
                   {entry.tasks.map((task) => (
-                    <li key={task} className="flex gap-4">
+                    <motion.li key={task} variants={rise} className="flex gap-4">
                       <span className="mt-[0.8em] h-px w-5 shrink-0 bg-amber" aria-hidden="true" />
                       {task}
-                    </li>
+                    </motion.li>
                   ))}
-                </ul>
+                </motion.ul>
               </Reveal>
             ))}
           </div>
@@ -96,8 +104,9 @@ export default function Experience() {
         </Reveal>
       </div>
 
+      <AnimatePresence>
       {open && (
-        <Modal label={`Dokumentasi ${open.org}`} onClose={() => setOpen(null)}>
+        <Modal key="docs" label={`Dokumentasi ${open.org}`} onClose={() => setOpen(null)}>
           <div className="w-full max-w-4xl">
             <h3 className="text-3xl font-bold tracking-tight">{open.org}</h3>
             <p className="mt-1 mb-8 text-muted">{open.role}</p>
@@ -115,6 +124,7 @@ export default function Experience() {
           </div>
         </Modal>
       )}
+      </AnimatePresence>
     </section>
   )
 }

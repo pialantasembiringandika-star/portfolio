@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, ImagePlus } from 'lucide-react'
 import { collaborations } from '../data/portfolioData.js'
 import { asset } from '../lib/asset.js'
 import Modal from './Modal.jsx'
+import { ease, viewport } from '../lib/motion.js'
 import Reveal from './Reveal.jsx'
 
 const photos = collaborations.filter((item) => item.image)
@@ -28,12 +30,18 @@ export default function Collaborations() {
       <div className="masonry-wrap mt-14">
         <div className="masonry space-y-10 md:space-y-0">
           {photos.map((item, index) => (
-            <figure key={item.name} className={`flex flex-col md:pb-10 ${isTall(index) ? 'tile-tall' : 'tile-wide'}`}>
+            <motion.figure
+              key={item.name}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={viewport}
+              transition={{ duration: 0.7, delay: (index % 2) * 0.12, ease }}
+              className={`flex flex-col md:pb-10 ${isTall(index) ? 'tile-tall' : 'tile-wide'}`}>
               <button
                 type="button"
                 onClick={() => setActive(index)}
                 aria-label={`Perbesar foto bersama ${item.name}`}
-                className={`group relative min-h-0 w-full overflow-hidden rounded-xl bg-surface md:aspect-auto md:flex-1 ${
+                className={`group relative min-h-0 w-full overflow-hidden rounded-xl border border-transparent bg-surface transition-[translate,border-color,box-shadow] duration-500 hover:-translate-y-1 hover:border-lavender/50 hover:shadow-[0_18px_50px_-20px_rgb(155_123_255/.6)] md:aspect-auto md:flex-1 ${
                   isTall(index) ? 'aspect-[3/4]' : 'aspect-[4/3]'
                 }`}
               >
@@ -42,7 +50,7 @@ export default function Collaborations() {
                   alt={`${item.name}. ${item.caption}`}
                   loading="lazy"
                   style={{ objectPosition: item.position }}
-                  className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                 />
               </button>
               <figcaption className="pt-4">
@@ -52,7 +60,7 @@ export default function Collaborations() {
                 <span className="mt-2.5 block font-semibold">{item.event}</span>
                 <span className="mt-1 block text-[0.95rem] leading-relaxed text-muted">{item.caption}</span>
               </figcaption>
-            </figure>
+            </motion.figure>
           ))}
         </div>
       </div>
@@ -71,8 +79,9 @@ export default function Collaborations() {
         </ul>
       )}
 
+      <AnimatePresence>
       {photo && (
-        <Modal label={`Foto bersama ${photo.name}`} onClose={() => setActive(null)}>
+        <Modal key="lightbox" label={`Foto bersama ${photo.name}`} onClose={() => setActive(null)}>
           <figure
             onKeyDown={(e) => {
               if (e.key === 'ArrowLeft') step(-1)
@@ -101,6 +110,7 @@ export default function Collaborations() {
           </figure>
         </Modal>
       )}
+      </AnimatePresence>
     </section>
   )
 }

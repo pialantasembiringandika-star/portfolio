@@ -19,7 +19,7 @@ export default function DrivePlayer({ project, index, onIndex, autoPlay = false 
 
   return (
     <div>
-      <div className="relative aspect-video select-none bg-black" onContextMenu={(e) => e.preventDefault()}>
+      <div className="relative aspect-video overflow-hidden select-none bg-black" onContextMenu={(e) => e.preventDefault()}>
         {active ? (
           <>
             <iframe
@@ -35,7 +35,7 @@ export default function DrivePlayer({ project, index, onIndex, autoPlay = false 
         ) : (
           <button type="button" onClick={play} aria-label={`Putar ${title}`} className="size-full">
             {project.poster && (
-              <img src={asset(project.poster)} alt="" loading="lazy" className="size-full object-contain" />
+              <img src={asset(project.poster)} alt="" loading="lazy" className="size-full object-contain transition-[scale] duration-700 group-hover/card:scale-[1.05]" />
             )}
             <span className="absolute inset-0 m-auto grid size-16 place-items-center rounded-full border border-lavender/50 bg-ink/70">
               <Play size={26} aria-hidden="true" />

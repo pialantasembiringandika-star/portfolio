@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { projectFilters, projects } from '../data/portfolioData.js'
 import DrivePlayer from './DrivePlayer.jsx'
 import Modal from './Modal.jsx'
+import { ease, viewport } from '../lib/motion.js'
 import ProjectCard, { ToolBadges } from './ProjectCard.jsx'
 import Reveal from './Reveal.jsx'
 import VideoPlayer from './VideoPlayer.jsx'
@@ -28,27 +29,35 @@ export default function Projects() {
             type="button"
             aria-pressed={filter === name}
             onClick={() => setFilter(name)}
-            className={`min-h-11 rounded-full border px-5 text-[0.95rem] font-medium transition-colors ${
+            className={`relative min-h-11 rounded-full border px-5 text-[0.95rem] font-medium transition-colors ${
               filter === name
-                ? 'border-lavender bg-lavender text-ink'
+                ? 'border-transparent text-ink'
                 : 'border-line text-muted hover:border-lavender hover:text-paper'
             }`}
           >
-            {name}
+            {filter === name && (
+              <motion.span
+                layoutId="activeProjectTab"
+                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                className="absolute -inset-px rounded-full bg-lavender"
+              />
+            )}
+            <span className="relative">{name}</span>
           </button>
         ))}
       </div>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {visible.map((project) => (
+        <AnimatePresence mode="popLayout">
+          {visible.map((project, i) => (
             <motion.div
               key={project.id}
               layout="position"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={viewport}
+              exit={{ opacity: 0, transition: { duration: 0.2 } }}
+              transition={{ duration: 0.6, delay: (i % 2) * 0.12, ease }}
               className="min-w-0"
             >
               <ProjectCard project={project} onOpen={(p, time, index) => setCinema({ project: p, time, index })} />
@@ -63,8 +72,9 @@ export default function Projects() {
         </p>
       )}
 
+      <AnimatePresence>
       {cinema && (
-        <Modal label={cinema.project.title} onClose={() => setCinema(null)}>
+        <Modal key="cinema" label={cinema.project.title} onClose={() => setCinema(null)}>
           <div className="w-full max-w-6xl">
             {cinema.project.drive ? (
               <DrivePlayer
@@ -96,6 +106,7 @@ export default function Projects() {
           </div>
         </Modal>
       )}
+      </AnimatePresence>
     </section>
   )
 }

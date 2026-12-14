@@ -8,13 +8,14 @@ import { announcePlay } from '../lib/playback.js'
 export default function VideoPlayer({ ref, project, className, ...props }) {
   const video = useRef(null)
   const [playing, setPlaying] = useState(false)
+  const [started, setStarted] = useState(false)
   useImperativeHandle(ref, () => video.current, [])
 
   const toggle = () => (video.current.paused ? video.current.play() : video.current.pause())
   const Icon = playing ? Pause : Play
 
   return (
-    <div className="relative select-none" onContextMenu={(e) => e.preventDefault()}>
+    <div className="relative overflow-hidden select-none" onContextMenu={(e) => e.preventDefault()}>
       <video
         ref={video}
         controls
@@ -30,10 +31,12 @@ export default function VideoPlayer({ ref, project, className, ...props }) {
           document.querySelectorAll('video').forEach((v) => v !== video.current && v.pause())
           announcePlay()
           setPlaying(true)
+          setStarted(true)
         }}
         onPause={() => setPlaying(false)}
         aria-label={`Video: ${project.title}`}
-        className={`block w-full bg-black object-contain ${className}`}
+        // zoom hanya pada poster, supaya kontrol video tidak ikut membesar saat diputar
+        className={`block w-full bg-black object-contain transition-[scale] duration-700 ${started ? '' : 'group-hover/card:scale-[1.04]'} ${className}`}
         {...props}
       />
 

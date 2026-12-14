@@ -1,12 +1,20 @@
 import { useState } from 'react'
+import { motion, useScroll, useSpring } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { navigation, profile } from '../data/portfolioData.js'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 })
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-line/60 bg-ink/90 backdrop-blur-md">
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX }}
+        className="absolute inset-x-0 top-0 h-0.5 origin-left bg-gradient-to-r from-lavender to-amber shadow-[0_0_10px_1px_rgb(155_123_255/.8)]"
+      />
       <nav className="shell flex h-16 items-center justify-between" aria-label="Navigasi utama">
         <a href="#home" className="font-display text-lg font-bold tracking-tight" onClick={() => setOpen(false)}>
           {profile.shortName}

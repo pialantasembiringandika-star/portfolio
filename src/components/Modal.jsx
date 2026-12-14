@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { motion } from 'framer-motion'
 import { X } from 'lucide-react'
+import { ease } from '../lib/motion.js'
 
 // Dialog layar penuh untuk Cinema View dan Lightbox.
 // <dialog> bawaan browser sudah menangani tombol Esc dan fokus keyboard.
@@ -13,21 +15,29 @@ export default function Modal({ label, onClose, children }) {
   }, [])
 
   return (
-    <dialog
+    <motion.dialog
       ref={ref}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
       aria-label={label}
       onCancel={(e) => {
         e.preventDefault()
         onClose()
       }}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-ink text-paper"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-ink/85 text-paper backdrop-blur-xl"
     >
-      <div
+      <motion.div
+        initial={{ scale: 0.92 }}
+        animate={{ scale: 1 }}
+        exit={{ scale: 0.92 }}
+        transition={{ duration: 0.35, ease }}
         className="flex min-h-full flex-col items-center justify-center px-4 py-20 sm:px-8"
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
         {children}
-      </div>
+      </motion.div>
       <button
         type="button"
         onClick={onClose}
@@ -36,6 +46,6 @@ export default function Modal({ label, onClose, children }) {
       >
         <X size={20} />
       </button>
-    </dialog>
+    </motion.dialog>
   )
 }
