@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { MotionConfig, motion } from 'framer-motion'
 import { ArrowDown, Download } from 'lucide-react'
 import { profile } from '../data/portfolioData.js'
 import { asset } from '../lib/asset.js'
@@ -15,13 +15,16 @@ export default function Hero({ ready }) {
     <div className="relative overflow-hidden">
       <div aria-hidden="true" className={`${orb} -top-40 -left-40 size-[36rem] animate-[drift_11s_ease-in-out_infinite_alternate] bg-[radial-gradient(circle,rgb(155_123_255/.18),transparent_65%)]`} />
       <div aria-hidden="true" className={`${orb} -right-40 -bottom-48 size-[34rem] animate-[drift_14s_ease-in-out_infinite_alternate-reverse] bg-[radial-gradient(circle,rgb(244_207_88/.11),transparent_65%)]`} />
-      {/* camera push-in saat portal terbuka */}
+      {/* dive-in: konten maju dari dalam portal */}
+      <MotionConfig reducedMotion="never">
       <motion.section
         id="home"
-        initial={{ opacity: 0, scale: 1.08 }}
-        animate={ready ? { opacity: 1, scale: 1 } : undefined}
-        transition={{ duration: 1.1, ease }}
+        initial={{ opacity: 0, scale: 0.86, filter: 'blur(8px)' }}
+        animate={ready ? { opacity: 1, scale: 1, filter: 'blur(0px)', transitionEnd: { filter: 'none' } } : undefined}
+        transition={{ duration: 0.7, ease }}
         className="relative shell grid items-center gap-12 pt-28 pb-20 lg:min-h-dvh lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:pt-24 lg:pb-12">
+      {/* isi Hero tetap mengikuti setelan gerakan pengunjung */}
+      <MotionConfig reducedMotion="user">
       <motion.div
         initial="hidden"
         animate={ready ? 'show' : 'hidden'}
@@ -78,7 +81,9 @@ export default function Hero({ ready }) {
           )}
         </div>
       </motion.div>
+      </MotionConfig>
       </motion.section>
+      </MotionConfig>
     </div>
   )
 }

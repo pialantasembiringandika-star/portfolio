@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
@@ -12,16 +12,17 @@ import Footer from './components/Footer.jsx'
 import Preloader from './components/Preloader.jsx'
 
 export default function App() {
-  // Pengunjung yang meminta gerakan minimal langsung masuk tanpa preloader
-  const reduced = useReducedMotion()
-  const [ready, setReady] = useState(reduced)
-  const [loading, setLoading] = useState(!reduced)
+  const [ready, setReady] = useState(false)
+  const [loading, setLoading] = useState(true)
 
   return (
     <MotionConfig reducedMotion="user">
-      <AnimatePresence>
-        {loading && <Preloader key="preloader" onOpen={() => setReady(true)} onDone={() => setLoading(false)} />}
-      </AnimatePresence>
+      {/* atas permintaan pemilik situs, portal selalu tampil, juga saat "kurangi gerakan" aktif */}
+      <MotionConfig reducedMotion="never">
+        <AnimatePresence>
+          {loading && <Preloader key="preloader" onOpen={() => setReady(true)} onDone={() => setLoading(false)} />}
+        </AnimatePresence>
+      </MotionConfig>
       <Navbar />
       <main>
         <Hero ready={ready} />
