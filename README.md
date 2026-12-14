@@ -37,3 +37,7 @@ git push
 ```
 
 GitHub Actions membangun dan menerbitkan situs otomatis, biasanya dalam beberapa menit.
+
+## Deploy ke Vercel (cadangan)
+
+Di https://vercel.com/new pilih **Import** repo `portfolio`, biarkan semua pengaturan bawaan (Vite terdeteksi otomatis), lalu **Deploy**. `vite.config.js` otomatis memakai base `/` di Vercel. Kalau Vercel menjadi alamat utama, ganti `og:url` dan `og:image` di `index.html`.

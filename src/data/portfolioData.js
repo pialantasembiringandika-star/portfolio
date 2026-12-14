@@ -1,22 +1,18 @@
+import { AfterEffects, Audition, CapCut, DaVinciResolve, Photoshop, PremierePro } from '../components/AppIcons.jsx'
 // ============================================================
 // PUSAT SELURUH KONTEN WEBSITE. Edit teks, foto, dan video di sini.
 // Path aset dihitung dari folder public/, tanpa garis miring di depan.
 // ============================================================
 import {
   Aperture,
-  AudioLines,
   Box,
   Camera,
   Clapperboard,
   Film,
-  Image,
   Layers,
   Music2,
-  Palette,
   Play,
-  Scissors,
   Smartphone,
-  Sparkles,
   Video,
 } from 'lucide-react'
 
@@ -182,12 +178,12 @@ export const collaborations = [
 ]
 
 export const skills = [
-  { name: 'Adobe Premiere Pro', icon: Film },
-  { name: 'Adobe After Effects', icon: Sparkles },
-  { name: 'Adobe Photoshop', icon: Image },
-  { name: 'Adobe Audition', icon: AudioLines },
-  { name: 'DaVinci Resolve', icon: Palette },
-  { name: 'CapCut', icon: Scissors },
+  { name: 'Adobe Premiere Pro', icon: PremierePro },
+  { name: 'Adobe After Effects', icon: AfterEffects },
+  { name: 'Adobe Photoshop', icon: Photoshop },
+  { name: 'Adobe Audition', icon: Audition },
+  { name: 'DaVinci Resolve', icon: DaVinciResolve },
+  { name: 'CapCut', icon: CapCut },
   { name: 'Videography', icon: Video },
   { name: 'Visual Storytelling', icon: Clapperboard },
   { name: 'Cinematography', icon: Aperture },

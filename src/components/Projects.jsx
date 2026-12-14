@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { projectFilters, projects } from '../data/portfolioData.js'
-import { asset } from '../lib/asset.js'
 import Modal from './Modal.jsx'
 import ProjectCard, { ToolBadges } from './ProjectCard.jsx'
 import Reveal from './Reveal.jsx'
+import VideoPlayer from './VideoPlayer.jsx'
 
 const ALL = projectFilters[0]
 
@@ -65,16 +65,13 @@ export default function Projects() {
       {cinema && (
         <Modal label={cinema.project.title} onClose={() => setCinema(null)}>
           <div className="w-full max-w-6xl">
-            <video
-              controls
+            <VideoPlayer
+              project={cinema.project}
               autoPlay
-              playsInline
-              poster={asset(cinema.project.poster)}
-              src={asset(cinema.project.video)}
               onLoadedMetadata={(e) => {
                 e.currentTarget.currentTime = cinema.time
               }}
-              className="mx-auto max-h-[70dvh] w-full bg-black object-contain"
+              className="max-h-[70dvh]"
             />
             <div className="mt-6 grid gap-5 md:grid-cols-[1.6fr_1fr] md:gap-12">
               <div>

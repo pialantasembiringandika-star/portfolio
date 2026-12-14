@@ -1,10 +1,6 @@
 import { useRef } from 'react'
 import { Maximize2 } from 'lucide-react'
-import { asset } from '../lib/asset.js'
-
-// Hanya satu video yang boleh berbunyi pada satu waktu
-const pauseOthers = (e) =>
-  document.querySelectorAll('video').forEach((v) => v !== e.currentTarget && v.pause())
+import VideoPlayer from './VideoPlayer.jsx'
 
 export function ToolBadges({ tools }) {
   return (
@@ -28,17 +24,7 @@ export default function ProjectCard({ project, onOpen }) {
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-surface">
-      <video
-        ref={video}
-        controls
-        playsInline
-        preload="metadata"
-        poster={asset(project.poster)}
-        src={asset(project.video)}
-        onPlay={pauseOthers}
-        aria-label={`Video: ${project.title}`}
-        className="aspect-video w-full bg-black object-contain"
-      />
+      <VideoPlayer ref={video} project={project} className="aspect-video" />
 
       <div className="flex flex-1 flex-col p-5 sm:p-7">
         <p className="text-sm font-semibold text-amber">{project.categories.join(', ')}</p>
