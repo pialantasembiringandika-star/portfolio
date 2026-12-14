@@ -812,7 +812,7 @@ export const education = {
   program: 'Program Studi Televisi dan Film',
 }
 
-// Slot dengan image kosong tampil sebagai "Slot Dokumentasi Tersedia".
+// Hanya item yang punya image yang ditampilkan.
 // Untuk mengisi: simpan foto di public/assets/collaborations/, lalu isi semua kolom.
 // position mengatur bagian foto yang terlihat (kiri-kanan, atas-bawah).
 export const collaborations = [
@@ -844,10 +844,6 @@ export const collaborations = [
     image: 'assets/collaborations/dondy-tan-deryansha.jpg',
     position: '50% 50%',
   },
-  { name: '', event: '', caption: '', image: '', position: '50% 50%' },
-  { name: '', event: '', caption: '', image: '', position: '50% 50%' },
-  { name: '', event: '', caption: '', image: '', position: '50% 50%' },
-  { name: '', event: '', caption: '', image: '', position: '50% 50%' },
 ]
 
 export const skills = [

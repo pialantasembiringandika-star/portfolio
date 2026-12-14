@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
-import { ChevronLeft, ChevronRight, ImagePlus } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { collaborations } from '../data/portfolioData.js'
 import { asset } from '../lib/asset.js'
 import Modal from './Modal.jsx'
@@ -8,7 +8,6 @@ import { step as gap } from '../lib/motion.js'
 import Reveal from './Reveal.jsx'
 
 const photos = collaborations.filter((item) => item.image)
-const emptySlots = collaborations.filter((item) => !item.image)
 
 // Pola asimetris berulang: lebar, tinggi, tinggi, lebar
 const isTall = (index) => index % 4 === 1 || index % 4 === 2
@@ -71,19 +70,6 @@ export default function Collaborations() {
           ))}
         </div>
       </div>
-
-      {emptySlots.length > 0 && (
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {emptySlots.map((_, index) => (
-            <Reveal as="li" key={index} delay={index * gap} inner="h-full">
-              <div className="flex h-full flex-col justify-between gap-5 sm:min-h-44 rounded-xl border border-dashed border-line p-5 text-sm leading-relaxed text-muted">
-                <ImagePlus size={22} className="text-lavender" />
-                <span>Slot Dokumentasi Tersedia — Tambahkan foto & caption di portfolioData.js</span>
-              </div>
-            </Reveal>
-          ))}
-        </ul>
-      )}
 
       <AnimatePresence>
       {photo && (
