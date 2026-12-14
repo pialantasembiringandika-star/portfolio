@@ -1,17 +1,30 @@
-import { motion } from 'framer-motion'
-import { ease, viewport } from '../lib/motion.js'
+import { useRef } from 'react'
+import { motion, useInView } from 'framer-motion'
+import { ease } from '../lib/motion.js'
 
-// Animasi naik halus saat elemen terlihat di layar
-export default function Reveal({ children, className, delay = 0 }) {
+const variants = {
+  hidden: ({ scale }) => ({ opacity: 0, y: 24, scale, transition: { duration: 0.3, ease } }),
+  show: ({ delay }) => ({ opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, delay, ease } }),
+}
+
+// Muncul saat masuk layar, kembali tersembunyi saat keluar (scroll turun maupun naik).
+// Yang dipantau pembungkus diam, yang bergerak isinya: jika elemen yang bergeser ikut
+// dipantau, ia bisa berkedip terus di tepi layar.
+export default function Reveal({ children, as: Tag = 'div', className, inner, delay = 0, scale = 0.97, ready = true }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: false, amount: 0.15 })
+
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewport}
-      transition={{ duration: 0.7, delay, ease }}
-    >
-      {children}
-    </motion.div>
+    <Tag ref={ref} className={className}>
+      <motion.div
+        className={inner}
+        variants={variants}
+        custom={{ delay, scale }}
+        initial="hidden"
+        animate={inView && ready ? 'show' : 'hidden'}
+      >
+        {children}
+      </motion.div>
+    </Tag>
   )
 }

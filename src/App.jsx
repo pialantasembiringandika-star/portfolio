@@ -9,6 +9,7 @@ import Collaborations from './components/Collaborations.jsx'
 import Skills from './components/Skills.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import HologramBackground from './components/HologramBackground.jsx'
 import Preloader from './components/Preloader.jsx'
 
 export default function App() {
@@ -23,6 +24,8 @@ export default function App() {
           {loading && <Preloader key="preloader" onOpen={() => setReady(true)} onDone={() => setLoading(false)} />}
         </AnimatePresence>
       </MotionConfig>
+      <HologramBackground />
+      <div className="relative z-10">
       <Navbar />
       <main>
         <Hero ready={ready} />
@@ -34,6 +37,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      </div>
     </MotionConfig>
   )
 }

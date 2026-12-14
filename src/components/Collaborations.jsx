@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
 import { ChevronLeft, ChevronRight, ImagePlus } from 'lucide-react'
 import { collaborations } from '../data/portfolioData.js'
 import { asset } from '../lib/asset.js'
 import Modal from './Modal.jsx'
-import { ease, viewport } from '../lib/motion.js'
+import { step as gap } from '../lib/motion.js'
 import Reveal from './Reveal.jsx'
 
 const photos = collaborations.filter((item) => item.image)
@@ -30,18 +30,19 @@ export default function Collaborations() {
       <div className="masonry-wrap mt-14">
         <div className="masonry space-y-10 md:space-y-0">
           {photos.map((item, index) => (
-            <motion.figure
+            <Reveal
+              as="figure"
               key={item.name}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewport}
-              transition={{ duration: 0.7, delay: (index % 2) * 0.12, ease }}
-              className={`flex flex-col md:pb-10 ${isTall(index) ? 'tile-tall' : 'tile-wide'}`}>
+              delay={(index % 2) * gap}
+              scale={0.94}
+              className={`md:pb-10 ${isTall(index) ? 'tile-tall' : 'tile-wide'}`}
+              inner="flex h-full flex-col"
+            >
               <button
                 type="button"
                 onClick={() => setActive(index)}
                 aria-label={`Perbesar foto bersama ${item.name}`}
-                className={`group relative min-h-0 w-full overflow-hidden rounded-xl border border-transparent bg-surface transition-[translate,border-color,box-shadow] duration-500 hover:-translate-y-1 hover:border-lavender/50 hover:shadow-[0_18px_50px_-20px_rgb(155_123_255/.6)] md:aspect-auto md:flex-1 ${
+                className={`holo group relative min-h-0 w-full overflow-hidden rounded-xl bg-surface transition-[translate,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_18px_50px_-20px_rgb(129_140_248/.6)] md:aspect-auto md:flex-1 ${
                   isTall(index) ? 'aspect-[3/4]' : 'aspect-[4/3]'
                 }`}
               >
@@ -54,13 +55,19 @@ export default function Collaborations() {
                 />
               </button>
               <figcaption className="pt-4">
-                <span className="inline-block rounded-full bg-amber px-3 py-1 text-sm font-bold text-ink">
-                  {item.name}
-                </span>
-                <span className="mt-2.5 block font-semibold">{item.event}</span>
-                <span className="mt-1 block text-[0.95rem] leading-relaxed text-muted">{item.caption}</span>
+                <Reveal delay={gap}>
+                  <span className="inline-block rounded-full bg-amber px-3 py-1 text-sm font-bold text-ink">
+                    {item.name}
+                  </span>
+                </Reveal>
+                <Reveal delay={2 * gap}>
+                  <span className="mt-2.5 block font-semibold">{item.event}</span>
+                </Reveal>
+                <Reveal delay={3 * gap}>
+                  <span className="mt-1 block text-[0.95rem] leading-relaxed text-muted">{item.caption}</span>
+                </Reveal>
               </figcaption>
-            </motion.figure>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -68,13 +75,12 @@ export default function Collaborations() {
       {emptySlots.length > 0 && (
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {emptySlots.map((_, index) => (
-            <li
-              key={index}
-              className="flex flex-col justify-between gap-5 sm:min-h-44 rounded-xl border border-dashed border-line p-5 text-sm leading-relaxed text-muted"
-            >
-              <ImagePlus size={22} className="text-lavender" />
-              <span>Slot Dokumentasi Tersedia — Tambahkan foto & caption di portfolioData.js</span>
-            </li>
+            <Reveal as="li" key={index} delay={index * gap} inner="h-full">
+              <div className="flex h-full flex-col justify-between gap-5 sm:min-h-44 rounded-xl border border-dashed border-line p-5 text-sm leading-relaxed text-muted">
+                <ImagePlus size={22} className="text-lavender" />
+                <span>Slot Dokumentasi Tersedia — Tambahkan foto & caption di portfolioData.js</span>
+              </div>
+            </Reveal>
           ))}
         </ul>
       )}

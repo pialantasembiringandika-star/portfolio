@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { projectFilters, projects } from '../data/portfolioData.js'
 import DrivePlayer from './DrivePlayer.jsx'
 import Modal from './Modal.jsx'
-import { ease, viewport } from '../lib/motion.js'
+import { step } from '../lib/motion.js'
 import ProjectCard, { ToolBadges } from './ProjectCard.jsx'
 import Reveal from './Reveal.jsx'
 import VideoPlayer from './VideoPlayer.jsx'
@@ -23,9 +23,9 @@ export default function Projects() {
       </Reveal>
 
       <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter kategori proyek">
-        {projectFilters.map((name) => (
+        {projectFilters.map((name, i) => (
+          <Reveal key={name} delay={i * step}>
           <button
-            key={name}
             type="button"
             aria-pressed={filter === name}
             onClick={() => setFilter(name)}
@@ -44,6 +44,7 @@ export default function Projects() {
             )}
             <span className="relative">{name}</span>
           </button>
+          </Reveal>
         ))}
       </div>
 
@@ -53,14 +54,14 @@ export default function Projects() {
             <motion.div
               key={project.id}
               layout="position"
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewport}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0, transition: { duration: 0.2 } }}
-              transition={{ duration: 0.6, delay: (i % 2) * 0.12, ease }}
               className="min-w-0"
             >
-              <ProjectCard project={project} onOpen={(p, time, index) => setCinema({ project: p, time, index })} />
+              <Reveal delay={(i % 2) * step} className="h-full" inner="h-full">
+                <ProjectCard project={project} onOpen={(p, time, index) => setCinema({ project: p, time, index })} />
+              </Reveal>
             </motion.div>
           ))}
         </AnimatePresence>
