@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { animate, motion, useMotionTemplate, useMotionValue, useTransform } from 'framer-motion'
 import { profile } from '../data/portfolioData.js'
-import { playDive, playIntro } from '../utils/portalAudio.js'
-import SoundToggle from './SoundToggle.jsx'
+import { asset } from '../lib/asset.js'
 
 const COUNT = 1.6 // detik penghitung 00–100
 const DIVE = 0.7 // detik menembus portal
 const diveEase = [0.76, 0, 0.24, 1]
+const FADE = 0.25 // detik terakhir suara diredam
+const GESTURES = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'keydown']
 
 // Tiga cincin lensa dari luar ke dalam. spin: arah dan jumlah derajat sampai 100%
 const rings = [
@@ -30,6 +31,7 @@ function Ring({ progress, radius, color, dash, spin }) {
 // onOpen: portal mulai membuka (konten di belakang mulai maju). onDone: layar sudah bersih.
 export default function Preloader({ onOpen, onDone }) {
   const [diving, setDiving] = useState(false)
+  const audioRef = useRef(null)
   const progress = useMotionValue(0)
   const label = useTransform(progress, (v) => `${String(Math.round(v)).padStart(2, '0')}%`)
 
@@ -42,20 +44,37 @@ export default function Preloader({ onOpen, onDone }) {
     const root = document.documentElement
     root.style.overflow = 'hidden'
     window.scrollTo({ top: 0, behavior: 'instant' })
-    const stopIntro = playIntro(COUNT)
+    // Kalau autoplay ditahan browser, interaksi pertama selama portal berjalan memutarnya
+    const audio = audioRef.current
+    const started = performance.now()
+    const unlisten = () => GESTURES.forEach((type) => window.removeEventListener(type, play, true))
+    function play() {
+      if (!audio.paused) return unlisten()
+      audio.play().then(unlisten, () => {}) // gestur ini belum dianggap sah: tunggu yang berikutnya
+    }
+    GESTURES.forEach((type) => window.addEventListener(type, play, true))
+    // Terlambat mulai (masih memuat atau baru diizinkan): lompat ke posisi animasi supaya whoosh tetap pas
+    const sync = () => {
+      const elapsed = (performance.now() - started) / 1000
+      if (elapsed - audio.currentTime > 0.15) audio.currentTime = elapsed
+    }
+    audio.addEventListener('playing', sync, { once: true })
     let hole
+    let fade
     const count = animate(progress, 100, {
       duration: COUNT,
       ease: [0.45, 0, 0.55, 1],
       onComplete: () => {
-        playDive()
+        fade = animate(1, 0, { delay: DIVE - FADE, duration: FADE, onUpdate: (v) => (audio.volume = v) })
         setDiving(true)
         onOpen()
         hole = animate(r, 78, { duration: DIVE, ease: diveEase, onComplete: onDone })
       },
     })
     return () => {
-      stopIntro()
+      unlisten()
+      audio.removeEventListener('playing', sync)
+      fade?.stop()
       count.stop()
       hole?.stop()
       root.style.overflow = ''
@@ -92,7 +111,7 @@ export default function Preloader({ onOpen, onDone }) {
         </motion.div>
       </div>
 
-      <SoundToggle className="absolute right-4 bottom-4" />
+      <audio ref={audioRef} src={asset('assets/portal-sfx.wav')} autoPlay preload="auto" />
     </motion.div>
   )
 }

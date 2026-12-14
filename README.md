@@ -48,4 +48,4 @@ Koleksi di `projects` yang punya kolom `drive` diputar lewat embed Google Drive,
 
 ## Suara portal
 
-Bunyi portal dibuat dengan Web Audio API (`src/utils/portalAudio.js`). Untuk memakai suara sendiri, taruh file di `public/assets/portal-sfx.mp3` lalu build ulang (satu file untuk putaran sekaligus transisi masuk). Browser yang menahan autoplay baru membunyikannya setelah ada interaksi.
+Bunyi portal ada di `public/assets/portal-sfx.wav` (2,3 detik: riser 1,6 detik lalu whoosh). Ganti filenya untuk memakai suara lain, lalu build ulang. Browser yang menahan autoplay baru membunyikannya kalau pengunjung berinteraksi selagi portal berjalan.
