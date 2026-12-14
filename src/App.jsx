@@ -25,7 +25,7 @@ export default function App() {
         </AnimatePresence>
       </MotionConfig>
       <HologramBackground />
-      <div className="relative z-10" inert={!ready}>
+      <div className="relative z-10">
       <Navbar />
       <main>
         <Hero ready={ready} />
